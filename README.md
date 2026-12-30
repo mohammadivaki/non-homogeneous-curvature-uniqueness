@@ -40,7 +40,7 @@ Lean 4 (`v4.37.0`) formalization of *Uniqueness of solutions to a class of non-h
 
 ## Formalization Notes
 
-1. **Scope of Lemma 3.1.** Lemma 3.1 is formalized for all positive convex $u\in C^2(\mathbb{S}^n)$, matching the hypothesis of Theorem 1.1 without adding a $C^3$ or strict-convexity assumption. The broader $k$-convex version citing [GMTZ10, Thm. 4.1] is not used in Theorem 1.1 and is not included.
+1. **Scope of Lemma 3.1.** Lemma 3.1 is formalized for positive convex $u\in C^2(\mathbb{S}^n)$, which suffices for Theorem 1.1; the broader $k$-convex case citing [GMTZ10, Thm. 4.1] is not included.
 2. **Remark 1.4.** The anisotropic extension mentioned in Remark 1.4 (whose proof is omitted in the preprint) is not included.
 
 ## Build and Verification
