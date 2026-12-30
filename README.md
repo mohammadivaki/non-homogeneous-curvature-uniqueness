@@ -26,7 +26,7 @@ Lean 4 (`v4.37.0`) formalization of *Uniqueness of solutions to a class of non-h
 
 [NonHomogeneousCurvature.lean](NonHomogeneousCurvature.lean) imports the project. The declarations belong to the namespace `NonHomogeneousCurvature`.
 
-<details open>
+<details>
 <summary>Statements and proofs</summary>
 
 - **§2.** We set up the [homogeneous extension, Euclidean gradient, support Hessian and elementary symmetric functions](NonHomogeneousCurvature/Background.lean#L213), the [Laplace–Beltrami identity](NonHomogeneousCurvature/Background.lean#L333) $\sigma_1 = \bar{\Delta}u + nu$, [spherical integration by parts](NonHomogeneousCurvature/Background.lean#L703), [vanishing of the centroid](NonHomogeneousCurvature/Background.lean#L822) $\int u\sigma_k Du\,d\mu = 0$ for even $u$, and the [squared-support Newton-tensor identity](NonHomogeneousCurvature/Background.lean#L1266) for positive convex $C^2$ functions.
