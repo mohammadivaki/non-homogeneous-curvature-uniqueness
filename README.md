@@ -18,9 +18,25 @@ Lean 4 (`v4.37.0`) formalization of *Uniqueness of solutions to a class of non-h
 
 ## Architecture
 
-- [**Theorem 1.1**](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L545) · Even, positive, convex $C^2$ solutions to $\sum_k \alpha_k u\sigma_k = \varphi(u,|Du|)$ on $\mathbb{S}^n$ are constant, yielding Firey’s (1974) [kinematic measure uniqueness](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L577) in the even isotropic case.
-- [**Theorem 1.2**](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L91) · Smooth, strictly convex hypersurfaces with $h>0$ solving $\varphi(h,|Dh|)\mathcal{K}=1$ are rescalings of $\mathbb{S}^n$; when $\partial_1\varphi=0$ and $0\notin\partial K$ (in which case $|Dh|>0$ while $h$ may take negative values), the [same conclusion](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L210) holds with no sign assumption on $h$.
-- [**Corollary 1.3**](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L488) · Smooth, strictly convex hypersurfaces solving the isotropic $L_p$-Gaussian–Minkowski equation $h^{p-1}e^{\frac{1}{2}|Dh|^2}\mathcal{K}=c$ are rescalings of $\mathbb{S}^n$ for $p>1$ with $h>0$, and for [$p=1$](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L411) with no sign assumption on $h$ (including $0\in\partial K$). The specialization $\partial_2\varphi=0$ yields [isotropic Orlicz–Minkowski uniqueness](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L330).
+- [**Theorem 1.1**](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L545) · Even, positive, convex $C^2$ solutions to
+
+  <div align="center">
+
+  $\displaystyle \sum_k \alpha_k u\sigma_k=\varphi(u,|Du|)$
+
+  </div>
+
+  on $\mathbb{S}^n$ are constant, yielding Firey’s (1974) [kinematic measure uniqueness](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L577) in the even isotropic case.
+- [**Theorem 1.2**](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L91) · Smooth, strictly convex hypersurfaces with $h\gt 0$ solving $\varphi(h,|Dh|)\mathcal{K}=1$ are rescalings of $\mathbb{S}^n$; when $\partial_1\varphi=0$ and $0\notin\partial K$ (in which case $|Dh|\gt 0$ while $h$ may take negative values), the [same conclusion](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L210) holds with no sign assumption on $h$.
+- [**Corollary 1.3**](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L488) · Smooth, strictly convex hypersurfaces solving the isotropic $L_p$-Gaussian–Minkowski equation
+
+  <div align="center">
+
+  $\displaystyle h^{p-1}e^{\frac{1}{2}|Dh|^2}\mathcal{K}=c$
+
+  </div>
+
+  are rescalings of $\mathbb{S}^n$ for $p\gt 1$ with $h\gt 0$, and for $p=1$ [with no sign assumption](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L411) on $h$ (including $0\in\partial K$). The specialization $\partial_2\varphi=0$ yields [isotropic Orlicz–Minkowski uniqueness](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L330).
 
 ## Source Correspondence
 
@@ -29,12 +45,36 @@ Lean 4 (`v4.37.0`) formalization of *Uniqueness of solutions to a class of non-h
 <details>
 <summary>Statements and proofs</summary>
 
-- **§2** · We set up the [homogeneous extension, Euclidean gradient, support Hessian and elementary symmetric functions](NonHomogeneousCurvature/Background.lean#L213), the [Laplace–Beltrami identity](NonHomogeneousCurvature/Background.lean#L333) $\sigma_1 = \bar{\Delta}u + nu$, [spherical integration by parts](NonHomogeneousCurvature/Background.lean#L703), [vanishing of the centroid](NonHomogeneousCurvature/Background.lean#L822) $\int u\sigma_k Du\,d\mu = 0$ for even $u$, and the [squared-support Newton-tensor identity](NonHomogeneousCurvature/Background.lean#L1266) for positive convex $C^2$ functions.
-- **Lemma 3.1** · We extend PaperLib’s weighted Poincaré inequality from $C^2(\mathbb{S}^n)$ to [$C^1(\mathbb{S}^n)$](NonHomogeneousCurvature/MagicInequality.lean#L683) by Euclidean bump mollification of the $0$-homogeneous radial extension. Applying the inequality to the coordinates of $Dh$, we obtain the result for [$C^2_+$ bodies](NonHomogeneousCurvature/MagicInequality.lean#L924) without a $C^3$ assumption. Letting $\varepsilon\to 0^+$ on $K_u + \overline{B}(0,\varepsilon)$, we obtain the inequality for [all positive convex $u\in C^2(\mathbb{S}^n)$](NonHomogeneousCurvature/MagicInequality.lean#L1474) and its [even form](NonHomogeneousCurvature/MagicInequality.lean#L1507).
-- **Lemma 3.2** · Using polar duality, we bridge `ConvexBody.IsSmoothStrictlyConvex` to PaperLib’s `HypersurfaceRigidity.heintzeKarcher_inequality` and prove the [Gauss-map surface area formula](NonHomogeneousCurvature/HeintzeKarcherBridge.lean#L845) $\int_{\partial K} g\,d\mathcal{H}^n = \int_{\mathbb{S}^n} (g\circ Dh)/\mathcal{K}\,d\mu$ globally by comparing the weighted Lipschitz coarea formula on $\{1/2 < h_{K^\circ} < 1\}$ with the change of variables $\Phi(z)=\|z\|\nabla h_K(z)$. Translating an interior point to the origin and canceling $\int \langle p_0, x\rangle \mathcal{K}^{-1}\,d\mu = 0$ yields [$\int (\bar{\Delta}h/\mathcal{K})\,d\mu \ge 0$](NonHomogeneousCurvature/HeintzeKarcherBridge.lean#L1069) with no sign assumption on $h$.
-- **Theorem 1.1** · Combining Lemma 3.1 with the divergence-free Newton-tensor identity and integrating by parts, we obtain [constancy of $u$](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L93) in [Theorem 1.1](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L545) and [Firey’s (1974) uniqueness corollary](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L616) for origin-symmetric $C^2_+$ bodies. An [active positive witness on $\mathbb{S}^2$](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L666) checks non-vacuity of the hypotheses.
-- **Theorem 1.2** · Substituting $\mathcal{K}^{-1}=\varphi(h,|Dh|)$ into Lemma 3.2 and integrating by parts yields [Theorem 1.2 for $h>0$](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L91) and, when $\partial_1\varphi=0$ and $0\notin\partial K$ (in which case $|Dh|>0$ while $h$ may take negative values), the [sign-free case](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L210) for $\varphi$ on $\mathbb{R}\times(0,\infty)$.
-- **Corollary 1.3 and Orlicz–Minkowski** · From Theorem 1.2 we deduce [isotropic Orlicz–Minkowski uniqueness](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L330) and the $L_p$-Gaussian–Minkowski uniqueness for [$p>1$](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L354). For [$p=1$](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L411), direct integration by parts on $c^{-1}e^{\frac{1}{2}|Dh|^2}$ applies with no assumption on the sign of $h$ or the position of $0$ relative to $K$; both ranges are combined in [Corollary 1.3](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L488), together with a [unit-ball witness on $\mathbb{S}^2$](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L514).
+- **§2** · We set up the [homogeneous extension, Euclidean gradient, support Hessian and elementary symmetric functions](NonHomogeneousCurvature/Background.lean#L213), the [Laplace–Beltrami identity](NonHomogeneousCurvature/Background.lean#L333) $\sigma_1=\bar{\Delta}u + nu$, [spherical integration by parts](NonHomogeneousCurvature/Background.lean#L703), [vanishing of the centroid](NonHomogeneousCurvature/Background.lean#L822) $\int u\sigma_k Du\thinspace d\mu=0$ for even $u$, and the [squared-support Newton-tensor identity](NonHomogeneousCurvature/Background.lean#L1266) for positive convex $C^2$ functions.
+- **Lemma 3.1** · We extend PaperLib’s weighted Poincaré inequality from $C^2(\mathbb{S}^n)$ to $C^1(\mathbb{S}^n)$ by [Euclidean bump mollification](NonHomogeneousCurvature/MagicInequality.lean#L683) of the $0$-homogeneous radial extension. Applying the inequality to the coordinates of $Dh$, we obtain the result for [bodies of class](NonHomogeneousCurvature/MagicInequality.lean#L924) $C^2_+$ without a $C^3$ assumption. Letting $\varepsilon\to 0^+$ on $K_u + \overline{B}(0,\varepsilon)$, we obtain the inequality for [all positive convex functions](NonHomogeneousCurvature/MagicInequality.lean#L1474) $u\in C^2(\mathbb{S}^n)$ and its [even form](NonHomogeneousCurvature/MagicInequality.lean#L1507).
+- **Lemma 3.2** · Using polar duality, we bridge `ConvexBody.IsSmoothStrictlyConvex` to PaperLib’s `HypersurfaceRigidity.heintzeKarcher_inequality` and prove the [Gauss-map surface area formula](NonHomogeneousCurvature/HeintzeKarcherBridge.lean#L845)
+
+  <div align="center">
+
+  $\displaystyle \int_{\partial K}g\thinspace d\mathcal{H}^n=\int_{\mathbb{S}^n}\frac{g\circ Dh}{\mathcal{K}}\thinspace d\mu$
+
+  </div>
+
+  globally by comparing the weighted Lipschitz coarea formula on $\lbrace 1/2\lt h_{K^\circ}\lt 1\rbrace$ with the change of variables $\Phi(z)=\lVert z\rVert\nabla h_K(z)$. After translating an interior point to the origin, we use
+
+  <div align="center">
+
+  $\displaystyle \int \langle p_0, x\rangle \mathcal{K}^{-1}\thinspace d\mu=0$
+
+  </div>
+
+  to obtain
+
+  <div align="center">
+
+  $\displaystyle \int\frac{\bar{\Delta}h}{\mathcal{K}}\thinspace d\mu\geq 0$
+
+  </div>
+
+  [with no sign assumption](NonHomogeneousCurvature/HeintzeKarcherBridge.lean#L1069) on $h$.
+- **Theorem 1.1** · Combining Lemma 3.1 with the divergence-free Newton-tensor identity and integrating by parts, we obtain [constancy](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L93) of $u$ in [Theorem 1.1](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L545) and [Firey’s (1974) uniqueness corollary](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L616) for origin-symmetric $C^2_+$ bodies. An [active positive witness](NonHomogeneousCurvature/MixedChristoffelMinkowski.lean#L666) on $\mathbb{S}^2$ checks non-vacuity of the hypotheses.
+- **Theorem 1.2** · Substituting $\mathcal{K}^{-1}=\varphi(h,|Dh|)$ into Lemma 3.2 and integrating by parts yields [Theorem 1.2](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L91) for $h\gt 0$ and, when $\partial_1\varphi=0$ and $0\notin\partial K$ (in which case $|Dh|\gt 0$ while $h$ may take negative values), the [sign-free case](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L210) for $\varphi$ on $\mathbb{R}\times(0,\infty)$.
+- **Corollary 1.3 and Orlicz–Minkowski** · From Theorem 1.2 we deduce [isotropic Orlicz–Minkowski uniqueness](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L330) and the $L_p$-[Gaussian–Minkowski uniqueness](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L354) for $p\gt 1$. For $p=1$, [direct integration by parts](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L411) on $c^{-1}e^{\frac{1}{2}|Dh|^2}$ applies with no assumption on the sign of $h$ or the position of $0$ relative to $K$; both ranges are combined in [Corollary 1.3](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L488), together with a [unit-ball witness](NonHomogeneousCurvature/GaussCurvatureUniqueness.lean#L514) on $\mathbb{S}^2$.
 
 </details>
 
